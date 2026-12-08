@@ -369,7 +369,13 @@
   }
 
   /* ============ 儲存（localStorage） ============ */
-  var STORE_PREFIX = 'aicr-feedback-v1:';
+  // 更換版本號即可讓所有裝置的病歷回到「未填寫」；舊版本的紀錄在載入時清除
+  var STORE_PREFIX = 'aicr-feedback-v2:';
+  try {
+    Object.keys(localStorage).forEach(function (k) {
+      if (/^aicr-feedback-v\d+:/.test(k) && k.indexOf(STORE_PREFIX) !== 0) localStorage.removeItem(k);
+    });
+  } catch (e) { /* 無法使用 localStorage 時略過 */ }
   function loadRec(id) {
     try { return JSON.parse(localStorage.getItem(STORE_PREFIX + id)) || {}; } catch (e) { return {}; }
   }

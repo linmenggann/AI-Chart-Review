@@ -119,12 +119,7 @@
   .info-grid dd small { font-weight: 500; color: var(--ink-2); }
 
   /* 成績摘要 */
-  .scores { display: grid; grid-template-columns: minmax(180px, 1fr) 2.4fr; gap: 12px; }
-  .hero { padding: 18px 20px; display: flex; flex-direction: column; justify-content: center; }
-  .hero .lbl { font-size: 14px; color: var(--ink-2); font-weight: 600; }
-  .hero .val { font-size: 56px; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; }
-  .hero .val small { font-size: 16px; font-weight: 600; color: var(--ink-2); margin-left: 4px; letter-spacing: 0; }
-  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
   .tile { padding: 14px 16px; }
   .tile .lbl { font-size: 13px; color: var(--ink-2); }
   .tile .val { font-size: 26px; font-weight: 700; line-height: 1.25; }
@@ -216,8 +211,6 @@
   .page-foot { margin-top: 32px; font-size: 12px; color: var(--ink-3); line-height: 1.6; }
 
   @media (max-width: 860px) {
-    .scores { grid-template-columns: 1fr; }
-    .hero { flex-direction: row; align-items: baseline; justify-content: space-between; }
     .info-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
   }
   @media (max-width: 640px) {
@@ -228,7 +221,6 @@
     .welcome { grid-template-columns: 1fr; }
     .progress { text-align: left; }
     .progress-track { justify-content: flex-start; }
-    .tiles { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .strip { grid-template-columns: repeat(12, minmax(0,1fr)); }
     .toggle { margin-left: 0; }
     .item { grid-template-columns: 1fr; padding: 14px; }
@@ -240,7 +232,6 @@
     .sat .stars { display: none; }
     .sat .t { font-size: 12px; }
     .fb { padding: 18px 16px; }
-    .hero .val { font-size: 48px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
   @media print { .topbar, .toolbar, .fab, .chart-tabs { display: none !important; } body { background: #fff; } }
@@ -493,7 +484,6 @@
     var counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0, NA: 0, NE: 0 };
     scored.forEach(function (it) { counts[levelOf(it)]++; });
     var nScored = SCALE.reduce(function (s, k) { return s + counts[k]; }, 0);
-    var item36 = items.filter(function (it) { return it.no === 36; })[0];
 
     var h = '';
     // --- 病歷資訊 ---
@@ -514,15 +504,11 @@
 
     // --- 成績摘要 ---
     h += '<section class="block" aria-labelledby="sc-title">' +
-      '<div class="block-title"><h3 id="sc-title">AI 審查成績</h3><span class="sub">第 1–35 項評分、第 36 項全人照護</span></div>' +
-      '<div class="scores">' +
-      '<div class="card hero"><span class="lbl">病歷指導評比</span><span class="val">' + esc(t.guidance) + '<small>分</small></span></div>' +
+      '<div class="block-title"><h3 id="sc-title">AI 審查成績</h3></div>' +
       '<div class="tiles">' +
       tile('學員總分', fmt(t.studentTotal), '學員 NA ' + esc(t.studentNA) + ' 項') +
       tile('主治總分', fmt(t.attendingTotal), '主治 NA ' + esc(t.attendingNA) + ' 項') +
-      tile('1–35 項總分', fmt(t.sum35), nScored + ' 項計分') +
-      tile('病歷類總分', esc(String(t.chartTypeTotal).replace(/^AB:/, '')), 'AB 類・全人照護 ' + (item36 && levelOf(item36) === 'YES' ? '有紀錄' : '不適用')) +
-      '</div></div></section>';
+      '</div></section>';
 
     // --- 分布 + 36 項條帶 ---
     h += '<section class="block card dist" aria-labelledby="ds-title">' +

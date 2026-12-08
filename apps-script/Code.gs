@@ -8,15 +8,15 @@
  * 4. 把網址貼到 index.html 的 CONFIG.ENDPOINT。
  *    之後修改 doPost 需「管理部署作業 > 編輯 > 新版本」；選單函式只要儲存即可執行。
  *
- * 文字欄（人事號、病歷號末4碼、住院日…）寫入前一律先 setNumberFormat('@') 再寫正規化值，
+ * 文字欄（人事號、病歷號、住院日…）寫入前一律先 setNumberFormat('@') 再寫正規化值，
  * 不加撇號；所有寫入都經由 writeRow_()。
  */
 
 var SHEET_NAME = '回饋';
 var HEADERS = ['提交時間', '人事號', '審查醫師', '職稱', '科別', '病歷序', '病歷代碼', '季別', '審查月份',
-  '病歷號末4碼', '住院日', '病人科別', '主治醫師', '病歷指導評比', '整體評分滿意度', '滿意度說明', '意見回饋', '提交類型'];
+  '病歷號', '病人姓名', '學員', '住院日', '病人科別', '主治醫師', '病歷指導評比', '整體評分滿意度', '滿意度說明', '意見回饋', '提交類型'];
 var NUMBER_COLS = ['病歷序', '病歷指導評比', '整體評分滿意度'];
-var ID_COLS = ['人事號'];                      // 識別碼：normalizeId（轉大寫）
+var ID_COLS = ['人事號', '病歷號'];            // 識別碼：normalizeId（轉大寫）
 var REVIEWERS = { '940977': '甘偉志', 'A80825': '黃琪雅', '940860': '鄭立勤', 'A308B5': '温仁育', 'A408H5': '郭思辰' };
 
 /** 與 index.html 使用同一個正規化函式 */
@@ -57,7 +57,9 @@ function doPost(e) {
       '病歷代碼': cleanText_(d.chartId),
       '季別': cleanText_(d.quarter),
       '審查月份': cleanText_(d.month),
-      '病歷號末4碼': cleanText_(d.chartNoLast4),
+      '病歷號': normalizeId(d.chartNo),
+      '病人姓名': cleanText_(d.patient),
+      '學員': cleanText_(d.student),
       '住院日': cleanText_(d.admitDate),
       '病人科別': cleanText_(d.patientDept),
       '主治醫師': cleanText_(d.attending),
@@ -133,7 +135,7 @@ function diagnoseTextColumns() {
   var n = sh.getLastRow() - 1;
   var out = [['列', '欄位', 'getValue', 'typeof', 'getDisplayValue', 'getFormula', 'getNumberFormat']];
   if (n > 0) {
-    ['人事號', '病歷號末4碼', '住院日', '審查月份'].forEach(function (h) {
+    ['人事號', '病歷號', '住院日', '審查月份'].forEach(function (h) {
       var c = HEADERS.indexOf(h) + 1;
       var rg = sh.getRange(2, c, n, 1);
       var v = rg.getValues(), dv = rg.getDisplayValues(), f = rg.getFormulas(), nf = rg.getNumberFormats();

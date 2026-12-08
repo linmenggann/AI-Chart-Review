@@ -316,7 +316,7 @@
    * ENDPOINT：部署 apps-script/Code.gs 為「網頁應用程式」後，將結尾為 /exec 的網址貼在這裡，
    *           送出的回饋會寫入 Google 試算表「滿意度及意見回饋」分頁。
    * 留空字串 = 離線模式（回饋儲存在瀏覽器，並可下載 Excel）。 */
-  var CONFIG = { ENDPOINT: '' };
+  var CONFIG = { ENDPOINT: 'https://script.google.com/macros/s/AKfycbxF5g85MUC0V0mP4y4KUSKQeh3NxQPBwYAMgTwAo3WLZjcJG_7VR_DQj-VhK-exmII/exec' };
 
   var DATA = JSON.parse(document.getElementById('chart-data').textContent);
   var LV = {

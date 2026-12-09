@@ -35,7 +35,8 @@ var REVIEWERS = {
   'A80825': { name: '黃琪雅', title: '醫師', dept: '內科' },
   '940860': { name: '鄭立勤', title: '主任', dept: '外科' },
   'A308B5': { name: '温仁育', title: '醫師', dept: '婦產科' },
-  'A408H5': { name: '郭思辰', title: '醫師', dept: '兒科' }
+  'A408H5': { name: '郭思辰', title: '醫師', dept: '兒科' },
+  '920839': { name: '葉敬淳', title: '醫師', dept: '外科' }
 };
 
 /** 與 index.html 使用同一個正規化函式 */

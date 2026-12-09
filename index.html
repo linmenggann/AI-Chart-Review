@@ -112,7 +112,7 @@
   .info-head h3 { margin: 0; font-size: 20px; }
   .tag { display: inline-flex; padding: 2px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; background: var(--accent-soft); color: var(--accent); }
   .tag.plain { background: var(--na); color: var(--ink-2); }
-  .info-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px 20px; margin: 0; }
+  .info-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px 20px; margin: 0; }
   .info-grid div { min-width: 0; }
   .info-grid dt { font-size: 12px; color: var(--ink-2); }
   .info-grid dd { margin: 0; font-weight: 600; font-size: 15px; overflow-wrap: anywhere; }
@@ -504,8 +504,6 @@
       info('住院日', esc(c.admitDate) + (c.admitTime ? ' <small>' + esc(c.admitTime) + '</small>' : '') + (c.origAdmitDate ? '<br><small>原始住院日 ' + esc(c.origAdmitDate) + '</small>' : '')) +
       info('學員', esc(c.student.name) + '<br><small>' + esc(c.student.title) + '・' + esc(c.student.dept) + '</small>') +
       info('主治醫師', esc(c.attending.name) + '<br><small>' + esc(c.attending.dept) + '</small>') +
-      info('執行日', esc(c.execDate)) +
-      info('AI 審查時間', esc(c.reviewedAt)) +
       '</dl></section>';
 
     // --- 成績摘要 ---

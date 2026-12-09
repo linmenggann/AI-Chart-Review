@@ -134,7 +134,7 @@
   .legend .sw { width: 12px; height: 12px; border-radius: 3px; flex: none; }
   .legend b { color: var(--ink); font-weight: 600; }
 
-  /* 36 項條帶 */
+  /* 35 項條帶 */
   .strip { display: grid; grid-template-columns: repeat(18, minmax(0,1fr)); gap: 2px; margin-top: 16px; }
   .cell { height: 34px; border: 0; border-radius: 4px; display: grid; place-items: center; font-size: 12px; font-weight: 700; padding: 0; font-variant-numeric: tabular-nums; transition: transform .1s; }
   .cell:hover { transform: translateY(-2px); }
@@ -163,6 +163,7 @@
   .item { padding: 16px 18px; scroll-margin-top: calc(var(--tb, 57px) + var(--tbar, 56px) + 12px); display: grid; grid-template-columns: 40px 1fr; gap: 4px 14px; transition: box-shadow .3s, border-color .3s; }
   .item.flash { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
   .item .num { grid-row: span 3; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; font-size: 15px; background: var(--bg); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .item .num.blank { visibility: hidden; }   /* 加分項：保留位置讓內文與其他項目對齊 */
   .item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
   .item-head h4 { margin: 0; font-size: 17px; line-height: 1.45; }
   .item .q { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.6; }
@@ -226,6 +227,7 @@
     .item { grid-template-columns: 1fr; padding: 14px; }
     .item .num { grid-row: auto; display: block; width: auto; height: auto; background: none; justify-self: start; padding: 0; font-size: 13px; line-height: 1.4; color: var(--ink-3); }
     .item .num::before { content: "第"; } .item .num::after { content: "項"; }
+    .item .num.blank { display: none; }
     .item-body { grid-column: 1; }
     .sat { grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; }
     .sat label { padding: 10px 2px; }
@@ -299,7 +301,7 @@
 
     <div id="chart-panel" role="tabpanel"></div>
 
-    <p class="page-foot">資料來源：<span id="src-note"></span>。分數等級：5 卓越、4 良好、3 合格、2 待改善、1 不合格；NA 不適用、NE 無法評估；第 36 項「全人照護教育紀錄 (加分項)」以「有紀錄／不適用」呈現。</p>
+    <p class="page-foot">資料來源：<span id="src-note"></span>。分數等級：5 卓越、4 良好、3 合格、2 待改善、1 不合格；NA 不適用、NE 無法評估；「全人照護教育紀錄 (加分項)」不計入 35 項，以「有紀錄／不適用」呈現。</p>
   </main>
 
   <button class="btn btn-primary fab" id="fab" type="button" hidden>填寫回饋 ↓</button>
@@ -514,7 +516,7 @@
       tile('主治總分', fmt(t.attendingTotal), '主治 NA ' + esc(t.attendingNA) + ' 項') +
       '</div></section>';
 
-    // --- 分布 + 36 項條帶 ---
+    // --- 分布 + 35 項條帶 ---
     h += '<section class="block card dist" aria-labelledby="ds-title">' +
       '<div class="block-title"><h3 id="ds-title">各項評分分布</h3><span class="sub">第 1–35 項，共 ' + nScored + ' 項計分</span></div>' +
       '<div class="seg" role="img" aria-label="' + esc(SCALE.map(function (k) { return LV[k].label + ' ' + counts[k] + ' 項'; }).join('、')) + '">' +
@@ -527,12 +529,12 @@
       }).join('') +
       '<li><span class="sw lv-NA"></span>不適用 NA <b>' + counts.NA + '</b></li>' +
       '<li><span class="sw lv-NE"></span>無法評估 NE <b>' + counts.NE + '</b></li></ul>' +
-      '<div class="strip" aria-label="36 項評分一覽，點選可跳至該項">' + items.map(function (it) {
+      '<div class="strip" aria-label="35 項評分一覽，點選可跳至該項">' + scored.map(function (it) {
         var l = levelOf(it);
         var txt = l === 'YES' ? '有紀錄' : (typeof l === 'number' ? l + ' ' + LV[l].label : l + ' ' + LV[l].label);
         return '<button type="button" class="cell ' + LV[l].cls + '" data-go="' + it.no + '" aria-label="第' + it.no + '項 ' + esc(it.name) + '：' + esc(txt) + '" data-tip="<b>第' + it.no + '項 ' + esc(esc(it.name)) + '</b>' + esc(txt) + '">' + it.no + '</button>';
       }).join('') + '</div>' +
-      '<div class="strip-cap"><span>第 1 項</span><span>點選色塊可跳至該項目</span><span>第 36 項</span></div>' +
+      '<div class="strip-cap"><span>第 1 項</span><span>點選色塊可跳至該項目</span><span>第 35 項</span></div>' +
       '</section>';
 
     // --- 篩選 + 項目 ---
@@ -540,7 +542,7 @@
       '<div class="block-title"><h3 id="it-title">各項分數、具體證據、評語與改善建議</h3></div>' +
       '<div class="toolbar" role="group" aria-label="篩選項目">' +
       FILTERS.map(function (f) {
-        var n = items.filter(function (it) { return f.test(levelOf(it)); }).length;
+        var n = scored.filter(function (it) { return f.test(levelOf(it)); }).length;
         return '<button type="button" class="fchip" data-filter="' + f.key + '" aria-pressed="' + (state.filter === f.key) + '">' +
           (f.sw ? '<span class="sw ' + f.sw + '"></span>' : '') + f.label + ' <span class="n">' + n + '</span></button>';
       }).join('') +
@@ -570,8 +572,9 @@
     var badge = l === 'YES'
       ? '<span class="badge"><span class="sc lv-YES">✓</span>有紀錄</span>'
       : '<span class="badge"><span class="sc ' + LV[l].cls + '">' + (typeof l === 'number' ? l : l) + '</span>' + LV[l].label + '</span>';
-    return '<article class="card item" id="item-' + it.no + '" data-lv="' + l + '">' +
-      '<span class="num">' + it.no + '</span>' +
+    var bonus = it.no > 35;   // 第 36 項為加分項：不顯示編號、不計入 35 項
+    return '<article class="card item" id="item-' + it.no + '" data-lv="' + l + '"' + (bonus ? ' data-bonus="1"' : '') + '>' +
+      (bonus ? '<span class="num blank" aria-hidden="true"></span>' : '<span class="num">' + it.no + '</span>') +
       '<div class="item-head"><h4>' + esc(it.name) + '</h4>' + badge + '</div>' +
       (it.q ? '<p class="q">' + esc(it.q) + '</p>' : '') +
       '<div class="item-body">' +
@@ -585,6 +588,7 @@
     var shown = 0;
     $$('#items .item').forEach(function (el) {
       var l = el.dataset.lv; l = /^\d$/.test(l) ? Number(l) : l;
+      if (el.dataset.bonus) { el.hidden = f.key !== 'all'; return; }   // 加分項只在「全部」顯示
       var ok = f.test(l); el.hidden = !ok; if (ok) shown++;
     });
     $('#items-empty').hidden = shown > 0;
